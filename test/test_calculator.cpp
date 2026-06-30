@@ -1,6 +1,7 @@
 #include "../src/calculator.h"
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <cmath>
 
 // CalculatorTest 테스트 픽스처 클래스
 class CalculatorTest : public ::testing::Test {
@@ -55,6 +56,29 @@ TEST_F(CalculatorTest, Division) {
     std::string output = testing::internal::GetCapturedStdout();
     EXPECT_DOUBLE_EQ(result, 0.0);
     EXPECT_THAT(output, testing::HasSubstr("0으로 나눌 수 없습니다"));
+}
+
+// 거듭제곱 테스트
+TEST_F(CalculatorTest, Power) {
+    EXPECT_DOUBLE_EQ(power(2.0, 3.0), 8.0);
+    EXPECT_DOUBLE_EQ(power(3.0, 0.0), 1.0);
+    EXPECT_DOUBLE_EQ(power(5.0, 1.0), 5.0);
+    EXPECT_DOUBLE_EQ(power(2.0, -1.0), 0.5);
+    EXPECT_DOUBLE_EQ(power(0.0, 5.0), 0.0);
+}
+
+// 제곱근 테스트
+TEST_F(CalculatorTest, SquareRoot) {
+    EXPECT_DOUBLE_EQ(squareRoot(4.0), 2.0);
+    EXPECT_DOUBLE_EQ(squareRoot(9.0), 3.0);
+    EXPECT_DOUBLE_EQ(squareRoot(0.0), 0.0);
+    EXPECT_DOUBLE_EQ(squareRoot(2.0), std::sqrt(2.0));
+
+    testing::internal::CaptureStdout();
+    double result = squareRoot(-1.0);
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_DOUBLE_EQ(result, 0.0);
+    EXPECT_THAT(output, testing::HasSubstr("음수의 제곱근"));
 }
 
 // 각 연산별 매개변수화 테스트 픽스처
