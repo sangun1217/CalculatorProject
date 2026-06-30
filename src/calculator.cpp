@@ -24,6 +24,20 @@ double divide(double a, double b) {
     return a / b;     // 두 숫자의 나눗셈 결과를 반환
 }
 
+// 함수 구현: 거듭제곱 연산을 수행하는 함수
+double power(double base, double exp) {
+    return std::pow(base, exp);
+}
+
+// 함수 구현: 제곱근 연산을 수행하는 함수
+double squareRoot(double a) {
+    if (a < 0) {
+        std::cout << "오류: 음수의 제곱근은 계산할 수 없습니다!" << std::endl;
+        return 0;
+    }
+    return std::sqrt(a);
+}
+
 // 함수 구현: 사용자에게 숫자를 입력받는 함수
 double getNumber() {
     double num;       // 입력받을 숫자를 저장할 변수
@@ -48,7 +62,7 @@ char getOperator() {
     std::cin >> op;   // 표준 입력에서 연산자 입력받기
 
     // 입력받은 연산자가 유효한지 확인
-    if (op != '+' && op != '-' && op != '*' && op != '/') {
+    if (op != '+' && op != '-' && op != '*' && op != '/' && op != '^' && op != 's') {
         std::cout << "유효하지 않은 연산자입니다. +, -, *, / 중 하나를 입력해주세요." << std::endl; // 오류 메시지 출력
         return getOperator(); // 재귀적으로 다시 입력받기
     }
